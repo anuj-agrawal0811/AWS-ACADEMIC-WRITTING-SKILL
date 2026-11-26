@@ -1,0 +1,103 @@
+bn   \documentclass[12pt, letterpaper]{article}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\title{Practical No. 4 - Using Mathematical Equations and  Expressions}
+\author{Anuj Agrawal}
+\date{}
+\pagenumbering{gobble}
+\begin{document}
+\maketitle
+\pagestyle{fancy}
+\fancyhead[R]{Practical No.4}
+\fancyfoot[R]{26070521091 Anuj Agrawal}
+\section{Inline Mode example}
+\begin{math}
+E=mc^2
+\end{math} is typeset in a paragraph using inline math mode---as is $E=mc^2$, and so too is \(E=mc^2\).
+
+\vspace{1cm}
+
+\section{Display Mode example}
+Formula for mass-energy equivalence is 
+\[ E=mc^2 \] 
+
+For ($c = 1$), the formula expresses the identity
+\begin{equation}
+E=m
+\end{equation}
+
+\vspace{1cm}
+
+\section{Pythagorean Theorem}
+
+Pythagorean theorem is given by \(x^2 + y^2 = z^2\) 
+\newline for \(n>2\):
+
+\[ x^n + y^n = z^n \]
+
+\section{}
+
+A simple math expression \(\sqrt{x^2+1}\) is written using inline,
+\begin{math}
+\sqrt{x^2+1}
+\end{math}
+same equation written by using another command.
+This is a simple math expression without numbering
+\[\sqrt{x^2+1}\] 
+separated from text, written using dispaly mode.
+
+andv this is also same:
+\begin{displaymath}
+\sqrt{x^2+1}
+\end{displaymath}
+
+\ldots and this:
+\begin{equation*}
+\sqrt{x^2+1}
+\end{equation*}
+
+\section{Complex Equations}
+
+Subscripts in math mode are written as $a_b$ and superscripts are written as $a^b$. These can be combined and nested to write expressions such as
+
+\[ T^{i_1 i_2 \dots i_p}_{j_1 j_2 \dots j_q} = T(x^{i_1},\dots,x^{i_p},e_{j_1},\dots,e_{j_q}) \]
+ 
+We write integrals using $\int$ and fractions using $\frac{a}{b}$. Limits are placed on integrals using superscripts and subscripts:
+
+\[ \int_0^1 \frac{dx}{e^x} =  \frac{e-1}{e} \]
+
+Upper case greek letters are written as $\omega$ $\delta$ .\newline Upper case Greek letters are written as $\Omega$ $\Delta$.
+
+\vspace{0.5cm}
+
+\section{}
+\[x = \frac{ -b \pm \sqrt{b^2 - 4ac} } {2a}\]
+
+\section{}
+\[7 ( \pi + \int_0^1 \frac{ x^4 ( 1-x)^4 } {1 + x^2} ) = 22 \]
+
+
+
+
+\section{Limits and Derivatives}
+
+The derivative of a function can be expressed using a limit:
+
+\[
+\frac{df}{dt}
+=\lim_{h\to 0}\frac{f(t+h)-f(t)}{h}
+\]
+
+A simple derivative example is
+
+\[
+\frac{d}{dx}(x^3)=3x^2
+\]
+
+\begin{flushright}
+    \textbf{Submitted by :}\\
+    Anuj Agrawal\\
+    PRN:26070521091
+   
+\end{flushright}
+\end{document}

@@ -1,0 +1,162 @@
+% Simple, light-colour A3 landscape poster based on the uploaded research paper
+\documentclass[10pt,a3paper,landscape]{article}
+\usepackage[margin=0.8cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+\setlist[itemize]{leftmargin=*,nosep}
+
+% Light colour palette
+\definecolor{lightblue}{RGB}{224,242,250}
+\definecolor{palegreen}{RGB}{231,245,239}
+\definecolor{lavender}{RGB}{239,237,250}
+\definecolor{softyellow}{RGB}{255,248,224}
+\definecolor{ink}{RGB}{42,58,72}
+\definecolor{accent}{RGB}{67,125,151}
+\definecolor{whitebg}{RGB}{255,255,255}
+\pagecolor{whitebg}
+
+\newtcolorbox{posterbox}[2][]{
+  colback=white,
+  colframe=accent,
+  colbacktitle=lightblue,
+  coltitle=ink,
+  title=\textbf{#2},
+  fonttitle=\large,
+  boxrule=0.7pt,
+  arc=2mm,
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  #1
+}
+
+\begin{document}
+
+% HEADER
+\begin{tcolorbox}[colback=lightblue,colframe=lightblue,arc=2mm,
+  left=4mm,right=4mm,top=3mm,bottom=3mm]
+\centering
+{\Large\bfseries\color{ink} QUANTUM MACHINE LEARNING}\\[2mm]
+{\large\color{ink} Exploring Quantum Computing for Machine Learning}\\[2mm]
+
+\end{tcolorbox}
+
+\vspace{2mm}
+
+% THREE COLUMNS
+\begin{minipage}[t]{0.32\textwidth}
+\begin{posterbox}{OVERVIEW}
+Machine learning is widely used in science, engineering and industry. Quantum Machine Learning (QML) explores whether quantum properties and quantum computers can help improve selected machine-learning tasks. It is a promising field, but its practical advantage over classical machine learning is still being studied.
+\end{posterbox}
+
+\begin{posterbox}{INTRODUCTION}
+Quantum computing uses quantum-mechanical properties such as \textbf{superposition} and \textbf{entanglement}. QML studies algorithms that use these properties for machine-learning tasks. Although quantum computing has shown promising results for some specific problems, general-purpose superiority over classical computers has not been established.
+\end{posterbox}
+
+\begin{posterbox}{CLASSICAL ML AND QML}
+\centering
+\renewcommand{\arraystretch}{1.4}
+\small
+\begin{tabular}{|>{\centering\arraybackslash}p{0.43\linewidth}|>{\centering\arraybackslash}p{0.43\linewidth}|}
+\hline
+\rowcolor{lightblue}
+\textbf{Classical ML} & \textbf{Quantum ML}\\
+\hline
+Uses classical computers & Uses or studies quantum processors\\
+\hline
+Established methods and applications & Developing research field\\
+\hline
+Trains models using computing power and data & Explores quantum properties for learning\\
+\hline
+Widely used today & Advantage is still being investigated\\
+\hline
+\end{tabular}
+\end{posterbox}
+
+\begin{posterbox}{RESEARCH ANALYSIS}
+Recent classical ML progress has been supported by increased computing power and large datasets. Deep neural networks, large language models and natural-language processing are used in many fields. QML research investigates whether quantum methods may offer useful approaches for selected tasks.
+\end{posterbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\begin{posterbox}{HOW QML WORKS}
+\centering
+\begin{tikzpicture}[
+  node distance=4mm,
+  step/.style={draw=accent,fill=lightblue,rounded corners=2mm,
+  text width=6cm,minimum height=8mm,align=center,font=\bfseries},
+  arrow/.style={-{Stealth},thick,accent},
+]
+\node[step] (a) {Input Data};
+\node[step,below=of d] (e) {Output};
+\draw[arrow] (a)--(b);
+\draw[arrow] (b)--(c);
+\draw[arrow] (c)--(d);
+\draw[arrow] (d)--(e);
+\end{tikzpicture}
+
+\vspace{2mm}
+\small\raggedright
+This is a simplified conceptual flow: data is encoded, processed by a quantum circuit, and measured to obtain an output.
+\end{posterbox}
+
+\begin{posterbox}{POTENTIAL APPLICATIONS}
+\begin{itemize}
+\item \textbf{Medicine:} Research into personalized medicine and drug discovery.
+\item \textbf{Climate and materials:} Exploring materials that may support carbon-reduction efforts.
+\item \textbf{Transport:} Traffic modelling and transport-network problems.
+\item \textbf{Finance:} Modelling financial and banking data.
+\end{itemize}
+\end{posterbox}
+
+\begin{posterbox}{POTENTIAL IN SECURITY}
+The paper also discusses QML and QAML research into robustness against data tampering, data poisoning and cyberattacks, including possible applications in sensitive and defence-related areas.
+\end{posterbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\begin{posterbox}{CHALLENGES}
+\begin{itemize}
+\item Noisy quantum hardware.
+\item Limited number of qubits.
+\item Difficulty running complex circuits.
+\item Need for efficient data encoding.
+\item Need for reliable benchmarking.
+\end{itemize}
+\end{posterbox}
+
+\begin{posterbox}{FUTURE DIRECTIONS}
+The paper highlights further work on:
+\begin{itemize}
+\item Better quantum hardware and architecture.
+\item Reduced circuit depth.
+\item Efficient data-encoding methods.
+\item Benchmarking, error mitigation and error correction.
+\end{itemize}
+\end{posterbox}
+
+\begin{posterbox}{CONCLUSION}
+Quantum Machine Learning is a developing field with possible applications in medicine, materials, transport and finance. Current devices and methods are still being tested, and practical advantages over classical ML remain to be demonstrated for many tasks.
+\end{posterbox}
+
+\begin{posterbox}{SELECTED REFERENCES}
+\footnotesize
+[1] Biamonte et al. (2017). Quantum machine learning. \textit{Nature}, 549, 195--202.\\[1mm]
+[2] Cerezo et al. (2022). Challenges and opportunities in quantum machine learning. \textit{Nature Computational Science}, 2, 567--576.\\[1mm]
+[3] Santagati et al. (2024). Drug design on quantum computers. \textit{Nature Physics}, 20, 549--557.\\[1mm]
+[4] Herman et al. (2023). Quantum computing for finance. \textit{Nature Reviews Physics}, 5, 450--465.\\[1mm]
+[5] Dixit et al. (2023). Quantum computing for transport network design problems. \textit{Scientific Reports}, 13, 12267.\\[1mm]
+[6] Usman (2026). \textit{Quantum Machine Learning}. In \textit{Quantum Technologies}. Springer.
+\end{posterbox}
+\end{minipage}
+\vspace{2mm}
+\begin{center}
+\small\color{accent}\textbf{QUANTUM MACHINE LEARNING \quad | \quad AN EMERGING RESEARCH FIELD}
+\end{center}
+\end{document}

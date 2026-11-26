@@ -1,0 +1,71 @@
+\documentclass[aspectratio=169, 11pt]{beamer}
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\title{Quantum Machine Learning}
+\subtitle{AWS Practical No. 9 -- Batch B2}
+\author{ Priyanshu Bende \and Anuj Agrawal \and Ansar Sheikh}
+\institute{Symbiosis International University, Nagpur \& ABC Institute, Heidelberg}
+\date{}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{Result}
+  \begin{columns}
+    \begin{column}{0.55\textwidth}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=6.5cm, height=4.5cm,
+    xlabel={\scriptsize Qubit Count},
+     ylabel={\scriptsize Accuracy (\%)},
+    xmin=2, xmax=10, ymin=50, ymax=100,
+    grid=both, grid style={line width=.1pt, draw=gray!20},
+          legend style={at={(0.5,-0.25)}, anchor=north, legend columns=-1, font=\tiny}
+      ]
+         \addplot[color=blue, mark=*] coordinates {
+          (2, 62) (4, 75) (6, 88) (8, 93) (10, 95)
+        };
+         \addlegendentry{Mitigated QML}
+
+        \addplot[color=red, mark=square*] coordinates {
+            (2, 60) (4, 70) (6, 72) (8, 65) (10, 55)
+         };
+        \addlegendentry{Unmitigated}
+       \addplot[color=black, mark=triangle*, dashed] coordinates {
+        (2, 65) (4, 74) (6, 80) (8, 84) (10, 85)
+          };
+         \addlegendentry{Classical ML}
+          \end{axis}
+        \end{tikzpicture}
+      \end{center}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{itemize}
+        \item \textbf{Findings:}
+        \begin{itemize}
+          \item QML with error mitigation reaches higher accuracy as qubits increase.
+          \item Without error mitigation, real quantum noise lowers the overall performance.
+        \end{itemize}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{Review and Questions}
+  1. Why did use this algorithm to solve this problem and not other.
+\newline 2. Stages of Machine learning .
+\newline 3. What is optimisation.
+\newline 4. How it is use to tackle current problems in society.
+\end{frame}
+
+
+\end{document}

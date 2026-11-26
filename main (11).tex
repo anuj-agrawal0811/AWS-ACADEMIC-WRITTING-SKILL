@@ -1,0 +1,96 @@
+\documentclass[ a4paper]{article}
+\usepackage[]{fontenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{amsmath} 
+\usepackage{cite}                      
+\usepackage{setspace}
+\title{\textbf{Practical no. 10 \\Quantum Machine Learning:}}
+\author{
+    \textbf{Student Name:} Anuj Agrawal \\
+    \textbf{Student ID:} PRN-26070521091 \\
+    \textbf{Institute Name:} Symbiosis Institute Of Technology,Nagpur\\
+    \textbf{Proffessors Name:} Prof. Ansar Sheikh
+}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\newpage
+\section{Introduction}
+The rapid growth of data-driven applications has pushed classical machine learning (ML) algorithms toward their computational limits. While classical deep learning models achieve remarkable success in pattern recognition, natural language processing, and computer vision, training these models requires massive computational resources and energy \cite{biamonte2017quantum}. At the same time, quantum computing has emerged as a new computational paradigm capable of solving specific problems exponentially faster than classical computer \cite{mcclean2018barren}.
+
+\textbf{Quantum Machine Learning (QML)} is an interdisciplinary field that explores the intersection of quantum information processing and artificial intelligence \cite{schuld2015introduction}. The primary goal of QML is to leverage quantum mechanical phenomena—such as superposition, entanglement, and interference—to enhance classical machine learning tasks or to use classical machine learning to analyze quantum systems. This assignment explores the foundational principles of QML, examines prominent quantum algorithms, and discusses current hardware limitations and future prospects.
+
+
+\section{Core Principles of Quantum Computing in ML}
+To understand how quantum computers process data, it is essential to contrast classical bits with quantum bits (\textit{qubits}). A classical bit exists strictly in a state of $0$ or $1$. In contrast, a qubit can exist in a linear superposition of both states simultaneously, represented in Dirac notation as:
+\begin{equation}
+ |\psi\rangle = \alpha|0\rangle + \beta|1\rangle
+\end{equation}
+where $\alpha$ and $\beta$ are complex probability amplitudes satisfying the normalization condition $|\alpha|^2 + |\beta|^2 = 1$ \cite{nielsen2010quantum}. 
+
+When $n$ qubits are entangled, the system can represent $2^n$ basis states simultaneously. In a machine learning context, this allows classical data vectors to be mapped into an exponentially large Hilbert space, enabling complex pattern separation that would be computationally intractable on classical hardware \cite{schuld2019quantum}.
+
+\section{Key Quantum Machine Learning Paradigms}
+Modern QML research primarily focuses on hybrid quantum-classical algorithms designed for Noisy Intermediate-Scale Quantum (NISQ) devices \cite{preskill2018quantum}. Two of the most prominent approaches are detailed below.
+
+\subsection{Variational Quantum Circuits (VQCs)}
+Variational Quantum Circuits, also known as Parameterized Quantum Circuits (PQCs), serve as the quantum analog to classical neural networks \cite{benedetti2019parameterized}. A VQC operates through a hybrid feedback loop:
+\begin{itemize}
+    \item \textbf{Data Encoding:} Classical input features $\mathbf{x}$ are embedded into a quantum state $|\phi(\mathbf{x})\rangle$ using quantum feature maps.
+    \item \textbf{Parameterized Ansatz:} A sequence of quantum gates with tunable rotation angles $\boldsymbol{\theta}$ is applied to the state, yielding $U(\boldsymbol{\theta})|\phi(\mathbf{x})\rangle$.
+    \item \textbf{Measurement and Classical Optimization:} The quantum state is measured to compute an expectation value, which is fed into a classical optimizer (such as Adam or Gradient Descent) to update $\boldsymbol{\theta}$ and minimize a cost function.
+\end{itemize}
+
+\subsection{Quantum Support Vector Machines (QSVM)}
+Support Vector Machines classify data by finding an optimal hyperplane that separates classes in a high-dimensional feature space. Computing kernel functions in very high dimensions is computationally expensive on classical processors\cite{biamonte2017quantum}. Quantum Support Vector Machines (QSVMs) use a quantum computer to estimate the inner products of quantum states directly in Hilbert space \cite{havlivcek2019supervised}. By evaluating the quantum kernel $K(\mathbf{x}_i, \mathbf{x}_j) = |\langle \phi(\mathbf{x}_i) | \phi(\mathbf{x}_j) \rangle|^2$, QSVMs can potentially identify complex correlations in data that classical kernels miss.
+
+\section{Challenges and Limitations}
+Despite promising theoretical speedups, QML faces significant practical hurdles in the current NISQ era:
+\begin{itemize}
+    \item \textbf{Hardware Noise and Decoherence:} Current quantum processors have limited qubit counts and are highly susceptible to environmental noise, which introduces errors into deep quantum circuits \cite{preskill2018quantum}.
+    \item \textbf{Barren Plateaus:} During the training of Variational Quantum Circuits, the gradient of the cost function can vanish exponentially as the number of qubits increases, making optimization extremely difficult \cite{mcclean2018barren}.
+    \item \textbf{Data Loading Bottlenecks:} Encoding large classical datasets into quantum states (the input problem) can sometimes consume more time than the quantum algorithm saves during computation \cite{aaronson2015read}.
+\end{itemize}
+\section{Conclusion}
+Quantum Machine Learning represents a transformative frontier in computer science, combining the expressive power of quantum Hilbert spaces with the adaptability of statistical learning. Through frameworks like Variational Quantum Circuits and Quantum Support Vector Machines, researchers have demonstrated how near-term quantum devices can execute classification and optimization tasks. However, overcoming hardware decoherence, barren plateaus, and data-encoding bottlenecks remains critical. As fault-tolerant quantum hardware matures over the coming decades, QML is poised to unlock breakthroughs in drug discovery, materials science, financial modeling, and complex optimization.
+\begin{thebibliography}{9}
+\bibitem{biamonte2017quantum}
+Biamonte, J., Wittek, P., Pancotti, N., Rebentrost, P., Wiebe, N., \& Lloyd, S. (2017). 
+Quantum machine learning. 
+\textit{Nature}, 549(7671), 195--202.
+\bibitem{schuld2015introduction}
+Schuld, M., Sinayskiy, I., \& Petruccione, F. (2015). 
+An introduction to quantum machine learning. 
+\textit{Contemporary Physics}, 56(2), 172--185.
+\bibitem{nielsen2010quantum}
+Nielsen, M. A., \& Chuang, I. L. (2010). 
+\textit{Quantum Computation and Quantum Information} (10th Anniversary ed.). 
+Cambridge University Press.
+\bibitem{schuld2019quantum}
+Schuld, M., \& Killoran, N. (2019). 
+Quantum machine learning in feature Hilbert spaces. 
+\textit{Physical Review Letters}, 122(4), 040504.
+\bibitem{preskill2018quantum}
+Preskill, J. (2018). 
+Quantum computing in the NISQ era and beyond. 
+\textit{Quantum}, 2, 79.
+\bibitem{benedetti2019parameterized}
+Benedetti, M., Lloyd, E., Sack, S., \& Fiorentini, M. (2019). 
+Parameterized quantum circuits as machine learning models. 
+\textit{Quantum Science and Technology}, 4(4), 043001.
+\bibitem{havlivcek2019supervised}
+Havl{\'\i}{\v{c}}ek, V., C{\'o}rcoles, A. D., Temme, K., Harrow, A. W., Kandala, A., Chow, J. M., \& Gambetta, J. M. (2019). 
+Supervised learning with quantum-enhanced feature spaces. 
+\textit{Nature}, 567(7747), 209--212.
+\bibitem{mcclean2018barren}
+McClean, J. R., Boixo, S., Smelyanskiy, V. N., Babbush, R., \& Neven, H. (2018). 
+Barren plateaus in quantum neural network training landscapes. 
+\textit{Nature Communications}, 9(1), 4812.
+\bibitem{aaronson2015read}
+Aaronson, S. (2015). 
+Read the fine print. 
+\textit{Nature Physics}, 11(4), 291--293.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,170 @@
+\documentclass[aspectratio=169, 11pt]{beamer}
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\title{Quantum Machine Learning}
+\subtitle{AWS Practical No. 8 -- Batch B2}
+\author{ Priyanshu Bende \and Anuj Agrawal \and Ansar Sheikh}
+\institute{Symbiosis International University, Nagpur \& ABC Institute, Heidelberg}
+\date{}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{Introduction}
+  \begin{itemize}
+    \item \textbf{What is Quantum Machine Learning (QML)?}
+    \begin{itemize}
+      \item Combining quantum computing rules (like superposition and entanglement) with machine learning algorithms.
+    \end{itemize}
+    \vspace{2mm}
+    \item \textbf{Why use QML?}
+    \begin{itemize}
+      \item Quantum computers can process complex data faster than normal computers.
+      \item Helps speed up model training and improves data feature extraction.
+    \end{itemize}
+    \vspace{2mm}
+    \item \textbf{Current Status:}
+    \begin{itemize}
+      \item We are in the Noisy Intermediate-Scale Quantum (NISQ) era.
+      \item Hardware still has limitations like noise and fewer qubits.
+    \end{itemize}
+    \vspace{2mm}
+    \item \textbf{Main Applications:}
+    \begin{itemize}
+      \item Drug discovery, financial prediction, traffic engineering, and cybersecurity.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+\begin{frame}{Literature Review}
+  \centering
+  \scriptsize
+  \begin{tabular}{|p{3cm}|p{2.8cm}|p{3.2cm}|p{3.2cm}|}
+    \hline
+    \textbf{Title of Paper} & \textbf{Methods Used} & \textbf{Working} & \textbf{Limitations} \\ \hline
+    Quantum Machine Learning & Quantum PCA, Quantum SVM & Maps data to high-dimensional quantum states & Sensitive to hardware noise \\ \hline
+    Quantum Speed-up in Supervised ML & Kernel-based QML & Uses quantum overlaps to build kernel matrices & Only proven for simple synthetic datasets \\ \hline
+    Challenges in QML & Variational Quantum Algorithms & Updates circuit parameters using a classical loop & Faces optimization problems like barren plateaus \\ \hline
+    Quantum Robustness in ML & Adversarial Training & Uses entanglement to detect fake data attacks & Limited by small qubit count \\ \hline
+  \end{tabular}
+\end{frame}
+\begin{frame}{Methodology: Architecture}
+  \begin{figure}
+      \centering
+      \includegraphics[width=9cm,height=6cm]{qml.jpg}
+      \caption{Quantum Machine Learning}
+      \label{fig:placeholder}
+  \end{figure}
+  \end{frame}
+  \vspace{3mm}
+  \begin{frame}{Methodology}
+  \begin{itemize}
+    \item \textbf{Flow:} The system architecture implements a Hybrid Quantum-Classical processing pipeline designed to overcome the computational bottlenecks of classical machine learning. First, classical feature vectors are mapped into a high-dimensional quantum Hilbert space using a Quantum State Encoding circuit $U(\mathbf{x})$, such as amplitude or angle encoding. Next, the state is passed through a Parameterized Quantum Circuit (Ansatz) $V(\boldsymbol{\theta})$, where tunable quantum gates create entanglement and perform complex transformations. Measurements are then taken at the output qubits to convert the quantum state back into classical expectation values. Finally, a classical optimizer—such as SPSA or Adam—calculates the cost function and updates the gate parameters $\boldsymbol{\theta}$ in a closed feedback loop until the model converges to minimum error. 
+  \end{itemize}
+\end{frame}
+\begin{frame}{Methodology: Details}
+  \begin{itemize}
+    \item \textbf{Data Encoding:}
+    \begin{itemize}
+      \item Converts numbers into quantum bits (qubits) using single-qubit rotations.
+      \item Allows mapping data into high-dimensional space.
+    \end{itemize}
+    \vspace{3mm}
+    \item \textbf{Variational Circuit Training:}
+    \begin{itemize}
+      \item Uses quantum gates with adjustable parameters.
+      \item Measures the circuit output and calculates the loss value.
+    \end{itemize}
+    \vspace{3mm}
+    \item \textbf{Classical Optimization:}
+    \begin{itemize}
+      \item A standard classical algorithm updates the quantum circuit parameters until the error is small.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+\begin{frame}{Result}
+  \begin{columns}
+    \begin{column}{0.55\textwidth}
+      \begin{center}
+        \begin{tikzpicture}
+          \begin{axis}[
+            width=6.5cm, height=4.5cm,
+            xlabel={\scriptsize Qubit Count},
+            ylabel={\scriptsize Accuracy (\%)},
+            xmin=2, xmax=10, ymin=50, ymax=100,
+            grid=both, grid style={line width=.1pt, draw=gray!20},
+            legend style={at={(0.5,-0.25)}, anchor=north, legend columns=-1, font=\tiny}
+          ]
+          \addplot[color=blue, mark=*] coordinates {
+            (2, 62) (4, 75) (6, 88) (8, 93) (10, 95)
+          };
+          \addlegendentry{Mitigated QML}
+
+          \addplot[color=red, mark=square*] coordinates {
+            (2, 60) (4, 70) (6, 72) (8, 65) (10, 55)
+          };
+          \addlegendentry{Unmitigated}
+
+          \addplot[color=black, mark=triangle*, dashed] coordinates {
+            (2, 65) (4, 74) (6, 80) (8, 84) (10, 85)
+          };
+          \addlegendentry{Classical ML}
+          \end{axis}
+        \end{tikzpicture}
+      \end{center}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{itemize}
+        \item \textbf{Findings:}
+        \begin{itemize}
+          \item QML with error mitigation reaches higher accuracy as qubits increase.
+          \item Without error mitigation, real quantum noise lowers the overall performance.
+        \end{itemize}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{Discussion}
+  \begin{itemize}
+    \item \textbf{Advantages of QML:}
+    \begin{itemize}
+      \item Handles big multi-dimensional data better.
+      \item Can help protect AI models against malicious data tampering attacks.
+    \end{itemize}
+    \vspace{4mm}
+    \item \textbf{Challenges Faced:}
+    \begin{itemize}
+      \item Hardware is noisy and qubit counts are still small.
+      \item Optimization gets stuck easily when circuits get deeper (barren plateaus).
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+\begin{frame}{Conclusion}
+  Quantum machine learning is an exciting area that combines quantum mechanics with artificial intelligence. Even though modern quantum hardware has limitations like noise and a limited number of qubits, QML shows great potential for speed improvements and data security. As quantum computers improve in reliability, QML will become very useful for real-world tasks like drug discovery, financial forecasting, and traffic management.
+\end{frame}
+\begin{frame}[allowframebreaks]{References}
+  \tiny
+  \begin{enumerate}
+    \item R. Acharya et al., ``Quantum error correction below the surface code threshold,'' \textit{Nature}, vol. 638, pp. 920--926, 2025.
+    \item Y. Cao et al., ``Quantum chemistry in the age of quantum computing,'' \textit{Chem. Rev.}, vol. 119, no. 19, pp. 10856--10915, 2019.
+    \item R. Santagati et al., ``Drug design on quantum computers,'' \textit{Nat. Phys.}, vol. 20, pp. 549--557, 2024.
+    \item S. Herman et al., ``Quantum computing for finance,'' \textit{Nat. Rev. Phys.}, vol. 5, pp. 450--465, 2023.
+    \item V. Dixit et al., ``Quantum computing for transport network design problems,'' \textit{Sci. Rep.}, vol. 13, p. 12267, 2023.
+    \item J. Biamonte et al., ``Quantum machine learning,'' \textit{Nature}, vol. 549, pp. 195--202, 2017.
+    \item M. Cerezo et al., ``Challenges and opportunities in quantum machine learning,'' \textit{Nat. Comput. Sci.}, vol. 2, pp. 567--576, 2022.
+    \item M. T. West et al., ``Towards quantum enhanced adversarial robustness in machine learning,'' \textit{Nat. Mach. Intell.}, vol. 5, pp. 581--589, 2023.
+    \item D. Ristè et al., ``Demonstration of quantum advantage in machine learning,'' \textit{npj Quantum Inf.}, vol. 3, no. 1, pp. 1--5, 2017.
+    \item Y. Liu, S. Arunachalam, and K. Temme, ``A rigorous and robust quantum speed-up in supervised machine learning,'' \textit{Nat. Phys.}, vol. 17, no. 9, pp. 1013--1017, 2021.
+    \item M. T. West et al., ``Benchmarking adversarially robust quantum machine learning at scale,'' \textit{Phys. Rev. Res.}, vol. 5, p. 023186, 2023.
+    \item S. Lu, L.-M. Duan, and D.-L. Deng, ``Quantum adversarial machine learning,'' \textit{Phys. Rev. Res.}, vol. 2, no. 3, p. 033212, 2020.
+  \end{enumerate}
+\end{frame}
+\end{document}

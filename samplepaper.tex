@@ -1,0 +1,209 @@
+% This is samplepaper.tex, a sample chapter demonstrating the
+% LLNCS macro package for Springer Computer Science proceedings;
+% Version 2.25 of 2026/09/03
+%
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T1]{fontenc}
+% T1 fonts will be used to generate the final print and online PDFs,
+% so please use T1 fonts in your manuscript whenever possible.
+% Other font encondings may result in incorrect characters.   
+%
+
+\usepackage{newtxtext}       % 
+\usepackage[varvw]{newtxmath}       % selects Times Roman as basic font
+
+
+\usepackage{graphicx}
+% Used for displaying a sample figure. If possible, figure files should
+% be included in EPS format.
+%
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+%
+\begin{document}
+%
+\title{Quantum Machine Learning}
+%
+%\titlerunning{Abbreviated paper title}
+% If the paper title is too long for the running head, you can set
+% an abbreviated paper title here
+%
+\author{Priyanshu Bende\inst{1}\orcidID{0000-1111-2222-3333} \and
+Anuj Agrawal\inst{2,3}\orcidID{1111-2222-3333-4444} \and
+Pranay Hete\inst{3}\orcidID{2222--3333-4444-5555}}
+%
+
+% First names are abbreviated in the running head.
+% If there are more than two authors, 'et al.' is used.
+%
+\institute{Symbiosis International University ,Nagpur\and
+Springer Heidelberg, Europaplatz 3, 69115 Heidelberg, Germany
+\email{lncs@springer.com}\\
+\url{http://www.springer.com/gp/computer-science/lncs} \and
+ABC Institute, Ruprecht-Karls-University Heidelberg, Heidelberg, Germany\\
+\email{\{abc,lncs\}@uni-heidelberg.de}}
+%
+\maketitle              % typeset the header of the contribution
+%
+\begin{abstract}
+The rapid advancement of artificial intelligence has made machine learning (ML) methods central to modern science, technology, and industry. At the same time, the emergence of programmable quantum computers, along with the anticipation of large-scale fault-tolerant machines in the future, has generated interest in the potential of quantum machine learning (QML)—a field that explores quantum properties to enhance ML tasks. While QML is often considered a promising application for quantum computing, its practical advantages over classical methods remain an area of active research and exploration. In recent years, QML has garnered significant global attention, with researchers investigating its potential and limitations. In this chapter, we introduce the fundamentals of QML and provide an overview of recent developments and future trends in the field. We outline potential opportunities where quantum properties might offer advantages in ML tasks while also addressing the open challenges that QML faces in terms of scalability, implementation, and practical utility. We also explore the potential applications of QML in defense and security-sensitive domains. Here, researchers speculate that integrating quantum computing into ML could lead to the development of systems capable of resisting sophisticated threats, such as data manipulation and poisoning. However, realizing these possibilities requires further advancements in both quantum hardware and algorithmic design, making QML a promising yet still evolving field.
+\keywords{First keyword  \and Second keyword \and Another keyword.}
+\end{abstract}
+%
+%
+%
+\section*{Introduction}
+Quantum computing is an emerging field of research which promises immense computational power to solve challenging computational problems which are otherwise intractable by classical computing methods\cite{ref1}. Recently, researchers from Google have shown that their quantum processor could perform a computational task in less than five minutes, which a conventional classical computer would take septillion years . Although a remarkable result, their work showed the supremacy of the quantum processor only for a contrived task, and a general-purpose quantum advantage for real-world applications will still require significantly more development on both quantum hardware and software fronts. Nevertheless, the anticipated revolutionary impact of quantum computing has led to intense research on identifying its applications in many fields of research and technologies, including quantum chemistry , drug discovery , financial optimization , and transport . The key aim of quantum computing research is to develop fundamentally new algorithms and computing methods which can outperform conventional classical approaches. Among those, integrating the power of quantum computing in machine learning (ML) is quite intrinsic as the associate computational power from quantum computing is anticipated to lead to significant speed-up, enhanced accuracy, and/or superior robustness of ML models . This has led to the birth of a new field of research, namely quantum machine learning (QML)—the development and benchmarking of ML models that explicitly rely on the unique properties of quantum mechanics, such as superposition and entanglement, to outperform their classical counterparts . The field of QML is currently a rapidly advancing area of research, with quantum versions of almost all classical ML algorithms being actively developed and benchmarked on the existing near-term noisy quantum processors.
+
+
+\section*{Analysis}
+Classical ML is not a new field of research. The progress in classical ML methods has undergone decades of development; however, it is only quite recently that the state-of-the-art classical ML such as deep neural networks, large language models, and natural language processing have found remarkable applications in nearly all fields of research and industrial workflows. A key reason for such tremendous rapid progress in ML in recent days is due to the availability of tremendous computational capabilities which have enabled efficient training and testing of ML models on very large datasets. The fundamental requirement of ML for computational power indicates that it is ideally poised to benefit from quantum computing, which promises tremendous computational advantage over classical supercomputers.
+
+\section*{Recommendation for Advancement of QML and QAML}
+Quantum computing is often regarded as a promising technology with the potential to provide advantages over classical approaches in certain computational tasks. Its integration with machine learning (ML) systems is being explored for possible benefits, such as faster training, novel feature extraction, and enhanced resilience against data spoofing and cyberattacks, which could be relevant in military and defense applications. However, while theoretical studies suggest potential advantages of Quantum Machine Learning (QML) and Quantum-Assisted Machine Learning (QAML), practical implementation is still in its early stages. Current limitations, including noisy hardware and a limited number of qubits, restrict their ability to perform the complex quantum circuits often required for these tasks. Advancing this field will require designing optimized architectures with reduced circuit depths, developing more efficient data encoding strategies, and rigorously benchmarking QML/QAML models with error mitigation and correction techniques.
+\section*{Conclusion}
+Quantum machine learning is a rapidly advancing field of research that has the potential to offer transformational socioeconomic impact by addressing challenging problems such as personalized drugs for complex diseases like cancer, climate science by finding novel materials for decarbonization, congestion control through everyday traffic modeling, or predicting future financial crisis by modeling large banking and stock datasets. The current state of the field is largely at the proof-of-concept level where new quantum machine learning models are being developed and tested on the near-term quantum devices. With remarkable advancements in the scalability and quality of quantum processors, it is anticipated that quantum machine learning will also demonstrate increasingly capable performances in the next few years, and some selective applications could start emerging with possible advantages over classical methods.
+\section*{References}
+R. Acharya et al., Quantum error correction below the surface code threshold. Nature 638, 920–926 (2025)
+
+Article
+ 
+Google Scholar
+ 
+
+Y. Cao et al., Quantum chemistry in the age of quantum computing. Chem. Rev. 119(19), 10856–10915 (2019)
+
+Article
+ 
+Google Scholar
+ 
+
+R. Santagati et al., Drug design on quantum computers. Nat. Phys. 20, 549–557 (2024)
+
+Article
+ 
+Google Scholar
+ 
+
+D. Herman et al., Quantum computing for finance. Nat. Rev. Phys. 5, 450–465 (2023)
+
+Article
+ 
+Google Scholar
+ 
+
+V.V. Dixit et al., Quantum computing for transport network design problems. Sci. Rep. 13, 12267 (2023)
+
+Article
+ 
+Google Scholar
+ 
+
+J. Biamonte et al., Quantum machine learning. Nature 549, 195–202 (2017)
+
+Article
+ 
+Google Scholar
+ 
+
+M. Cerezo et al., Challenges and opportunities in quantum machine learning. Nat. Comput. Sci. 2, 567–576 (2022)
+
+Article
+ 
+Google Scholar
+ 
+
+M.T. West et al., Towards quantum enhanced adversarial robustness in machine learning. Nat. Mach. Intell. 5, 581–589 (2023)
+
+Article
+ 
+Google Scholar
+ 
+
+D. Ristè, M.P. Da Silva, C.A. Ryan, A.W. Cross, A.D. Córcoles, J.A. Smolin, J.M. Gambetta, J.M. Chow, B.R. Johnson, Demonstration of quantum advantage in machine learning. npj Quantum Inf. 3(1), 1–5 (2017)
+
+Google Scholar
+ 
+
+Y. Liu, S. Arunachalam, K. Temme, A rigorous and robust quantum speed-up in supervised machine learning. Nat. Phys. 17(9), 1013–1017 (2021)
+
+Article
+ 
+Google Scholar
+ 
+
+A. Kurakin, I. Goodfellow, S. Bengio, Adversarial machine learning at scale. arXiv preprint arXiv:1611.01236 (2016)
+
+Google Scholar
+ 
+
+M.T. West et al., Benchmarking adversarially robust quantum machine learning at scale. Phys. Rev. Res. 5, 023186 (2023)
+
+Article
+ 
+Google Scholar
+ 
+
+S. Lu, L.-M. Duan, D.-L. Deng, Quantum adversarial machine learning. Phys. Rev. Res. 2(3), 033212 (2020)
+
+Google Scholar
+ 
+
+
+\section*{Author information}
+Authors and Affiliations
+Data61 - CSIRO, Eveleigh, NSW, Australia
+
+Muhammad Usman
+
+School of Physics, The University of Melbourne, Parkville, VIC, Australia
+
+Muhammad Usman
+
+Monash University, Clayton, VIC, Australia
+
+Muhammad Usman
+
+Corresponding author
+Correspondence to Muhammad Usman.
+\section*{Editor information}
+Editors and Affiliations
+Cyber-Defence Campus, armasuissse, Lausanne, Switzerland
+
+Julian Jang-Jaccard
+
+Quantum Science and Engineering, EPFL, Lausanne, Switzerland
+
+Philippe Caroff
+
+Cyber-Defence Campus, armasuisse, Lausanne, Switzerland
+
+Evan Blezinger
+
+Cyber-Defence Campus, armasuisse, Lausanne, Switzerland
+
+Valentin Mulder
+
+Cyber-Defence Campus, armasuisse, Lausanne, Switzerland
+
+Alain Mermoud
+
+Cyber-Defence Campus, armasuisse, Lausanne, Switzerland
+
+Vincent Lenders
+\section*{Right and permissions}
+Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license and indicate if changes were made.
+\section*{copyright information}
+© 2026 The Author(s)
+\section*{About this chapter}
+Cite this chapter
+Usman, M. (2026). Quantum Machine Learning. In: Jang-Jaccard, J., Caroff, P., Blezinger, E., Mulder, V., Mermoud, A., Lenders, V. (eds) Quantum Technologies. Springer, Cham. 
+\begin{thebibliography}{8}
+\bibitem{ref1}
+R. Acharya et al., Quantum error correction below the surface code threshold. Nature 638, 920–926 (2025)
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[12pt]{article}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{LOGIC GATES}}\\[0.5cm]
+    {\large Truth Tables and Basic Description}
+\end{center}
+\section*{Introduction}
+
+Logic gates are the basic building blocks of digital electronics. 
+They are used to perform logical operations on binary values. 
+The binary values are mainly represented by 0 and 1.
+
+\section*{1. AND Gate}
+The AND gate gives output 1 only when all the inputs are 1.
+For a two-input AND gate, both inputs must be 1 to get output 1.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Y = A AND B} \\
+\hline
+0 & 0 & 0 \\
+\hline
+0 & 1 & 0 \\
+\hline
+1 & 0 & 0 \\
+\hline
+1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{2. OR Gate}
+The OR gate gives output 1 when at least one input is 1.
+It gives output 0 only when all the inputs are 0.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Y = A OR B} \\
+\hline
+0 & 0 & 0 \\
+\hline
+0 & 1 & 1 \\
+\hline
+1 & 0 & 1 \\
+\hline
+1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{3. NOT Gate}
+The NOT gate has only one input. It gives the opposite output of the input.
+If the input is 0, the output is 1. If the input is 1, the output is 0.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{A} & \textbf{Y = NOT A} \\
+\hline
+0 & 1 \\
+\hline
+1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\section*{4. NOR Gate}
+The NOR gate is the combination of OR and NOT gates.
+It gives output 1 only when all the inputs are 0.
+For all other input combinations, the output is 0.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Y = NOR} \\
+\hline
+0 & 0 & 1 \\
+\hline
+0 & 1 & 0 \\
+\hline
+1 & 0 & 0 \\
+\hline
+1 & 1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{5. NAND Gate}
+The NAND gate is the combination of AND and NOT gates.
+It gives output 0 only when all the inputs are 1.
+For all other input combinations, the output is 1.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Y = NAND} \\
+\hline
+0 & 0 & 1 \\
+\hline
+0 & 1 & 1 \\
+\hline
+1 & 0 & 1 \\
+\hline
+1 & 1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{6. XOR Gate}
+The XOR gate gives output 1 when the two inputs are different.
+It gives output 0 when the two inputs are the same.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Y = A XOR B} \\
+\hline
+0 & 0 & 0 \\
+\hline
+0 & 1 & 1 \\
+\hline
+1 & 0 & 1 \\
+\hline
+1 & 1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{7. XNOR Gate}
+The XNOR gate is the opposite of the XOR gate.
+It gives output 1 when the two inputs are the same.
+It gives output 0 when the two inputs are different.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Y = A XNOR B} \\
+\hline
+0 & 0 & 1 \\
+\hline
+0 & 1 & 0 \\
+\hline
+1 & 0 & 0 \\
+\hline
+1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+\section*{Conclusion}
+Thus we have successfully implemented document using tables.
+Logic gates are the basic components used in digital electronic circuits. Each gate performs a different logical operation. AND, OR and NOT are the basic gates, while NAND, NOR, XOR and XNOR are other commonly used gates.
+
+
+\vspace{2cm} 
+
+\begin{flushright}
+    \textbf{Submitted by :}\\
+    Anuj Agrawal\\
+    PRN:26070521091
+\end{flushright}
+\end{document}
